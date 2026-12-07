@@ -228,7 +228,7 @@ app.innerHTML = `
   <div class="home-stage-wrap"><div id="home-stage" class="stage home-stage"></div>${DOTS_THEME || GROKS_THEME ? `<img class="home-characters" src="${DOTS_THEME ? charactersUrl : groksUrl}" alt="" aria-hidden="true" draggable="false" />` : ''}</div>
 </section>
 <section class="game-main" aria-label="Puzzle board">
-  <div class="puzzle-melody" aria-label="Selected melody">${icon("music")}<a class="puzzle-melody-credit" href="/music-credits.html" target="_blank" rel="noopener" aria-label="About this melody"><span id="puzzle-melody-name"></span><span id="puzzle-melody-composer"></span></a></div>
+  <div class="puzzle-melody" aria-label="Selected melody">${icon("music")}<a class="puzzle-melody-credit" href="/music-credits" target="_blank" rel="noopener" aria-label="About this melody"><span id="puzzle-melody-name"></span><span id="puzzle-melody-composer"></span></a></div>
   <div id="game-stage" class="stage game-stage"></div>
   <div id="game-tip" class="game-tip" aria-label="Gameplay tip" hidden></div>
   <aside class="network-status" id="network-status" aria-label="Network status" hidden>
@@ -441,7 +441,7 @@ function updatePuzzleMelody(seed = 0) {
   el("puzzle-melody-name").textContent = melody?.title ?? "Classic tones";
   el("puzzle-melody-composer").textContent = melody?.composer ?? editionName;
   const credit = document.querySelector<HTMLAnchorElement>(".puzzle-melody-credit")!;
-  credit.href = `/music-credits.html#${selected}`;
+  credit.href = `/music-credits#${selected}`;
   credit.setAttribute("aria-label", melody ? `${melody.title} by ${melody.composer}. About this melody` : `About ${editionName} sounds`);
 }
 let tutorialSettings = getConfig().tutorial;

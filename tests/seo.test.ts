@@ -88,3 +88,25 @@ test("homepage ships a motion-safe branded loading screen", async () => {
   assert.match(app, /g fill="#a9cbbd"/);
   assert.match(app, /loadingScreen\.classList\.add\("is-ready"\)/);
 });
+
+test("unknown paths get a real noindex 404 page instead of the homepage", async () => {
+  // Cloudflare Pages serves index.html with 200 for unmatched paths unless a top-level 404.html exists.
+  const notFound = await readRootFile("static/404.html");
+  assert.match(notFound, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(notFound, /rel="canonical"/);
+  assert.match(notFound, /href="\/"/);
+});
+
+test("the melody credit links to the extensionless music page that declares its canonical", async () => {
+  const [app, credits] = await Promise.all([readRootFile("src/main.ts"), readRootFile("static/music-credits.html")]);
+  // Pages answers /music-credits.html with a 308, which Search Console reports as "Page with redirect".
+  assert.doesNotMatch(app, /music-credits\.html/);
+  assert.match(app, /href="\/music-credits"/);
+  assert.match(credits, /<link rel="canonical" href="https:\/\/nodoku\.solokh\.com\/music-credits">/);
+});
+
+test("the sign-in popup stays out of the index at the URL Pages actually serves", async () => {
+  const headers = await readRootFile("static/_headers");
+  // Pages serves signin.html at /signin, so the header must match that path too.
+  assert.match(headers, /^\/signin\n(?: {2}.+\n)*? {2}X-Robots-Tag: noindex/m);
+});

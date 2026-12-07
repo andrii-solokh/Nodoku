@@ -38,7 +38,7 @@ try {
     await page.locator('#resume-button').click();
     assert.equal((await state()).melody, tune);
     assert.equal((await state()).melodyStep, 5);
-    await page.goto(`${url}/music-credits.html#summerGarden`);
+    await page.goto(`${url}/music-credits#summerGarden`);
     assert.equal(await page.locator('article').count(), 11);
     assert.match(await page.locator('#summerGarden').textContent(), /C. J. Brown/);
     await page.close();

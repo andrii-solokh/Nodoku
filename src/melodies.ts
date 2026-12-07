@@ -1,5 +1,5 @@
 // Score-derived single-line excerpts; onset intervals include rests.
-// Attribution and adaptation details are published in /music-credits.html.
+// Attribution and adaptation details are published at /music-credits.
 export const MELODIES = {
   odeToJoy: {
     title: "Ode to Joy",
